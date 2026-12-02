@@ -19,7 +19,7 @@ The folder has the same layout as a brand in Brand Center, so the brand document
     design.md
     channels/<channel>.md                 ← at least one, e.g. linkedin.md (profile: social)
     personas/<id>.md                      ← optional
-    senders/<person>.md                   ← optional
+    senders/<sender>.md                   ← optional, recommended per person or the company itself that publishes (kind: person | organization)
     examples/<name>.md                    ← optional
   resources/
     documents/
@@ -28,7 +28,7 @@ The folder has the same layout as a brand in Brand Center, so the brand document
   source-material/                        ← working files, never transferred to Brand Center
     inbox/                                ← new material anyone adds: website exports, decks, emails, notes (no logos, fonts or images)
     progress/                             ← one file per part someone started (see parallel-work.md)
-    handover.md                           ← written at the handover: assets to upload, design values for Brixon, open decisions
+    handover.md                           ← written at the handover (see below)
 ```
 
 This is the layout of a brand source in Brand Center. Only three kinds of path are ever transferred: `BRAND.md`, `guidelines/**.md`, `resources/documents/**.md`. Everything under `source-material/` stays with the customer and Brixon.
@@ -71,6 +71,47 @@ GAP: [G05] Drei Wettbewerber oder Alternativen, mit denen Kunden vergleichen. Kl
 ```
 
 Fill GAP lines as evidence arrives; replace a GAP line once its content is supported. Do not change frontmatter or headings afterwards.
+
+## The handover file
+
+`source-material/handover.md` is written once, at the handover, in the brand language, from the `Für die Übergabe` / `For the handover` sections of all progress files and the source list. People read it; it is never transferred. Leave out a section with nothing in it. German shape:
+
+```markdown
+# Übergabe: Nordlicht Logistik
+
+Das ist ein lokaler Entwurf. Er ist noch nicht im Brand Center gespeichert oder veröffentlicht.
+
+## In Brand Center übernehmen
+
+Welche Dokumente fertig sind und welche noch in Arbeit, und wer sie überträgt.
+
+## Hochladen
+
+| Datei | Art | Beschreibung | Schlagwörter | Lizenz |
+|---|---|---|---|---|
+
+## Für Brixon: Designwerte
+
+Die Tabelle `Designwerte für Brixon` aus dem Teil Gestaltung.
+
+## Absender, Kanäle, Sprachen
+
+| Absender | Art | Kanal | Sprache | Beispieltexte |
+|---|---|---|---|---|
+| anna-beispiel | Person | linkedin | de | 3, in der Quellenliste |
+
+## Nicht verwenden
+
+| Falscher Wortlaut | Richtige Fassung | Sprache | Quelle |
+|---|---|---|---|
+
+## Offene Punkte
+
+| GAP | Frage | Rolle |
+|---|---|---|
+```
+
+English headings: `Handover`, `Transfer into Brand Center`, `Upload`, `For Brixon: design values`, `Senders, channels, languages`, `Do not use`, `Open points`. The senders and channels in the table are the ones that have a file in `guidelines/senders/` and `guidelines/channels/`; a sender or channel named but still without a file gets an open point. Brand Center cannot take in the „Nicht verwenden“ list today; it stays here as a reference for the team.
 
 ## Several people, one folder
 

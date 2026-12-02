@@ -1,6 +1,6 @@
 # Evidence: reading, states, verification, review
 
-How to keep only what the material supports. Built from Brand Center's own rules: the `fill_brand` method (method version 2026-11-20) and the checks Brand Center's former generation applied to statements.
+How to keep only what the material supports. Built from Brand Center's own rules: the `fill_brand` method (method version 2026-11-24) and the checks Brand Center's former generation applied to statements.
 
 ## Contents
 
