@@ -48,6 +48,7 @@ Use this to judge material, to formulate proposals and to explain to the person 
 - A described tone the brand's own texts contradict (says "locker", writes in formal passive). Show the contrast with a quote and ask which one should win.
 - Word bans as the main rule. A list of forbidden words makes AI texts stilted; name the preferred word and why instead.
 - Tone copied from a brand they admire but do not resemble.
+- Sender files that repeat the brand voice. A sender file says who the sender is and only where their tone differs; if nothing differs, one sentence saying so is enough.
 
 ## Claims and rules (`guidelines/claims.md`, `guidelines/rules.md`)
 

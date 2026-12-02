@@ -26,7 +26,8 @@ Das Einstiegspaket kostet 4.900 Euro netto.
 
 - Heading: H2 matching `^(CLM-\d{3})\s+[—–-]\s+(.+)$`. IDs are unique; a duplicate blocks publication.
 - Text directly below in the brand language. A heading without text blocks publication.
-- One H3 per further output language listed in `BRAND.md` (`### en` or `### de`). A missing language wording is reported as a gap.
+- If the other Brand Center language (`en` or `de`, regional tags such as `en-GB` included) is listed in `output_languages` of `BRAND.md`, one H3 `### en` or `### de` with its wording. A missing wording is reported as a gap. Other output languages (`fr`, `nl` …) get no claim wording in Brand Center.
+- A claim that no longer applies keeps its ID and gets `Status: abgelöst` / `Status: superseded` as the first line below the heading; offers stop citing it. Never reuse its ID.
 - A `claims.md` without any claim is valid. Do not invent a first claim to fill it.
 
 ## The approval rule while building
