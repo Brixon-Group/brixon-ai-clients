@@ -9,8 +9,8 @@ This skill carries no method of its own. The method lives in Brand Center and is
 there, so this skill and the `fill_brand` prompt always say the same thing.
 
 Brand Center is at <https://brands.brixon.ai>. The person signs in there, and in your AI's
-connection to it, with the email address their Brixon AI invitation went to (the invitation
-comes from their organisation's team in the Brixon AI Portal). This plugin connects your AI to
+connection to it, with the email address their Brixon invitation went to (the invitation
+comes from their organisation's team in the AI Portal). This plugin connects your AI to
 the same address.
 
 1. Check the connection. If no Brand Center tools are in your tool list, the connection is not
@@ -19,7 +19,7 @@ the same address.
    to start again. If the sign-in is refused, or completes but the connection still offers no
    Brand Center tools or refuses every call, the address used is probably not a member of an organisation
    with a Brand Center licence: ask the person to sign in again with the invited address, or to
-   ask their team's admin in the Brixon AI Portal for an invitation. Your tool list is
+   ask their team's admin in the AI Portal for an invitation. Your tool list is
    fixed when the connection starts: if the person creates a brand or gets a new licence during
    this chat, they reconnect (in Claude Code: `/mcp`) or start a new chat before you go on.
 2. Find the brand with `list_brands`: the one the person names, or the one the Brand Center

@@ -1,9 +1,9 @@
-# Brixon AI Clients
+# Brixon Clients
 
-Plugin marketplace for clients of Brixon AI. It brings your brand from
+Plugin marketplace for clients of Brixon. It brings your brand from
 [Brixon Brand Center](https://brands.brixon.ai) into Claude Code.
 
-## Plugin: Brixon AI Client Core
+## Plugin: Brixon Client Core
 
 `brixon-ai-client-core` connects the Brand Center MCP and adds these skills:
 
@@ -83,9 +83,9 @@ for Codex, so Codex cannot connect to Brand Center. Until Brixon announces Codex
 Code.
 
 On first use of a Brand Center tool, your browser opens the Brixon sign-in. Sign in with the
-email address your invitation to Brixon AI went to, using the sign-in your organisation has (for
+email address your invitation to Brixon went to, using the sign-in your organisation has (for
 example a code sent to that address). The invitation comes from your organisation's team in the
-Brixon AI Portal; without it, the sign-in gives you no access to Brand Center. No API key is needed; nothing
+AI Portal; without it, the sign-in gives you no access to Brand Center. No API key is needed; nothing
 secret is stored in this repository.
 
 The MCP address is `https://brands.brixon.ai/mcp` if you want to add it to another

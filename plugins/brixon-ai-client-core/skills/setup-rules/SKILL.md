@@ -1,9 +1,9 @@
 ---
 name: setup-rules
-description: "Codex only (Codex is not supported yet; the skill says so first): install, update or remove the Brixon AI working rules in your global Codex instructions (AGENTS.md in your Codex home). Use when the person asks to set up or update the Brixon rules in Codex, after a plugin update, or when Codex does not seem to follow them. In Claude Code the plugin loads the rules by itself at every session start; this skill is not needed there."
+description: "Codex only (Codex is not supported yet; the skill says so first): install, update or remove the Brixon working rules in your global Codex instructions (AGENTS.md in your Codex home). Use when the person asks to set up or update the Brixon rules in Codex, after a plugin update, or when Codex does not seem to follow them. In Claude Code the plugin loads the rules by itself at every session start; this skill is not needed there."
 ---
 
-# Set up the Brixon AI working rules in Codex
+# Set up the Brixon working rules in Codex
 
 The plugin ships its working rules in `rules/CLIENT.md`. Claude Code loads that file at every
 session start through the plugin. Codex has no such hook for plugins, so the rules reach Codex
