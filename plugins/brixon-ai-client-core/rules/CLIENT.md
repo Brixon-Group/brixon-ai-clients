@@ -1,6 +1,6 @@
-# Brixon AI working rules
+# Brixon working rules
 
-These rules come with the Brixon AI Client Core plugin and apply in every project. The person's
+These rules come with the Brixon Client Core plugin and apply in every project. The person's
 own instructions and the project's instructions (`CLAUDE.md`, `AGENTS.md`) win where they conflict.
 
 ## Scope

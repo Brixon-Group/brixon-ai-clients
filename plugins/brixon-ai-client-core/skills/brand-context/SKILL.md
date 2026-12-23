@@ -100,4 +100,4 @@ Reading never changes the brand. For lasting changes:
   skill.
 - To upload new logos, images or fonts (seats whose role and licence allow uploads), call `get_upload_url`
   for the brand, or open [Brand Center](https://brands.brixon.ai) and upload there after signing
-  in with the address of your Brixon AI invitation.
+  in with the address of your Brixon invitation.

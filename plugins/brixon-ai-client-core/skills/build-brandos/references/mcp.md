@@ -1,6 +1,6 @@
 # Brand Center MCP: what exists, what is planned
 
-State of the Brand Center MCP server, December 2026. Tool names may carry a client prefix (in Claude Code with this plugin, for example `mcp__plugin_brixon-ai-client-core_brixon-brand-center__get_brand_context`). Never call a tool that is not in your tool list, and never invent parameters. Your organisation's admin in the Brixon AI Portal can limit a connection to some tool groups (reading, drafts, uploads, issues); a missing tool can come from that limit, which does not apply to Brand Center on the web.
+State of the Brand Center MCP server, December 2026. Tool names may carry a client prefix (in Claude Code with this plugin, for example `mcp__plugin_brixon-ai-client-core_brixon-brand-center__get_brand_context`). Never call a tool that is not in your tool list, and never invent parameters. Your organisation's admin in the AI Portal can limit a connection to some tool groups (reading, drafts, uploads, issues); a missing tool can come from that limit, which does not apply to Brand Center on the web.
 
 ## Which tools a connection gets
 

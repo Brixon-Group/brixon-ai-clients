@@ -1,7 +1,7 @@
 {
   "name": "brixon-ai-clients",
   "interface": {
-    "displayName": "Brixon AI Clients"
+    "displayName": "Brixon Clients"
   },
   "plugins": [
     {
