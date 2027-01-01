@@ -66,6 +66,8 @@ From the first entry, ask two separate questions in ordinary language.
 - **Where does it apply?** Record actual limits such as channel, audience, sender or offer, including topic and mention conditions. A rule for ads must never become a suggestion for every post.
 - **When does it help?** Choose the fitting type and purpose from the method. Use its defaults unless the material says otherwise. Do not ask the customer to tune weights. A planning aid can stay out of an individual post.
 
+Describe each new entry in one line from the full source. Name the question it answers, the situation and any decisive limit. For example, “How to respond when a buyer already tracks orders in a spreadsheet, for wholesale enquiries only” helps even if the request is for an unfamiliar format. Check that the line distinguishes the entry from its neighbours without reading the first paragraph. Use a descriptive title or label where the method allows it. Otherwise keep the line in working notes. Preserve fixed titles, original wording and scope. Never invent fields or use this line as evidence.
+
 For example, split a mixed LinkedIn passage into three entries under the same topic. Keep the original text of each passage.
 
 | Content | Where it applies | When to use it |
