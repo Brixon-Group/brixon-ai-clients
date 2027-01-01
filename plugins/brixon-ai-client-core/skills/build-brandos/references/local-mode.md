@@ -1,14 +1,14 @@
 # Working with local files (modes B and C, and when saving fails)
 
-Use this when there is no `save_brand_draft`, and also in mode A when a save fails because of the connection, the sign-in, the licence or the server: write the chapter into the local folder instead, say so in one plain sentence, and carry on. Nothing the person decided may be lost because the connection broke. A save refused for its content (a document over the size limit, a path Brand Center does not allow) is fixed first, not moved to local files, because it would fail again at transfer.
+Use this route without write access or when the connection breaks. Preserve unresolved work locally. For an uncertain save, check the original request before attempting transfer. Resolve content errors with the method.
 
-The folder has the same layout as a brand in Brand Center, so the brand documents can later go into Brand Center unchanged. Every handover says so in plain words, for example: **"Das ist ein lokaler Entwurf. Er ist noch nicht im Brand Center gespeichert oder veröffentlicht."** Do not mention MCP or modes to the person unless they use the terms themselves.
+This is a working folder. Transfer its contents into records later. Begin and end with a clear statement such as **"Das ist ein lokaler Entwurf. Er ist noch nicht im Brand Center gespeichert oder veröffentlicht."**
 
 ## Folder layout
 
 ```text
 <brand-slug>/
-  BRAND.md                                ← brand documents: exactly Brand Center's paths
+  BRAND.md                                ← local outline
   guidelines/
     strategy.md
     audiences.md
@@ -31,7 +31,7 @@ The folder has the same layout as a brand in Brand Center, so the brand document
     handover.md                           ← written at the handover (see below)
 ```
 
-This is the layout of a brand source in Brand Center. Only three kinds of path are ever transferred: `BRAND.md`, `guidelines/**.md`, `resources/documents/**.md`. Everything under `source-material/` stays with the customer and Brixon.
+Keep scope, purpose and references for each statement in its part’s progress notes, along with the brand type and typical tasks. Keep the exact example and its restrictions together. Use [the content check](evidence.md#content-check) throughout.
 
 Rules for the brand documents:
 
@@ -83,7 +83,7 @@ Das ist ein lokaler Entwurf. Er ist noch nicht im Brand Center gespeichert oder 
 
 ## In Brand Center übernehmen
 
-Welche Dokumente fertig sind und welche noch in Arbeit, und wer sie überträgt.
+Welche Einträge fertig sind, welche noch in Arbeit sind und wer sie überträgt.
 
 ## Hochladen
 
@@ -111,7 +111,7 @@ Die Tabelle `Designwerte für Brixon` aus dem Teil Gestaltung.
 |---|---|---|
 ```
 
-English headings: `Handover`, `Transfer into Brand Center`, `Upload`, `For Brixon: design values`, `Senders, channels, languages`, `Do not use`, `Open points`. The senders and channels in the table are the ones that have a file in `guidelines/senders/` and `guidelines/channels/`; a sender or channel named but still without a file gets an open point. Brand Center cannot take in the „Nicht verwenden“ list today; it stays here as a reference for the team.
+English headings include `Handover`, `Transfer into Brand Center`, `Upload`, `For Brixon: design values`, `Senders, channels, languages`, `Do not use` and `Open points`. Flag missing senders and channels. Keep obsolete wording in the handover as a reference.
 
 ## Several people, one folder
 
@@ -123,28 +123,19 @@ Run the completeness checklist in [brand-standard.md](brand-standard.md#complete
 
 ## Getting the files into Brand Center
 
-Transfer a document only if no progress file with status `in Arbeit` / `in progress` lists it; such documents stay local and are named in the report. Only one person transfers at a time, and nobody saves in the Brand Center editor meanwhile.
+Only transfer completed parts. Check shared progress first. A local Markdown folder is working material. There is no whole-folder import.
 
-| Route | Status | How |
-|---|---|---|
-| `save_brand_draft` | needs a licence that allows editing through the AI and a client that signed in | as below |
-| Editor paste | works today | A person with an editor seat opens "Marke bearbeiten" in Brand Center and pastes each document's text into the document at the same path. The editor saves into the draft with version and base checks and shows per document "missing / required part missing / changed / gap". Publishing: button in the editor; blocking parts prevent it. One document at a time; long, but nothing needs converting. Before pasting over a document, the person compares it with what the editor shows, as in step 2 below. In `BRAND.md`, they keep the `brand:` line the editor shows and do not paste the local one over it; Brand Center refuses to publish a mismatch. |
-| Package import (whole folder at once) | planned, not built | Do not tell anyone it exists. |
+**Without a write connection**, an authorised editor compares each statement with the existing entry in Brand Center, then adds or updates the corresponding fields, scope and links. Review the draft there before a person publishes it.
 
-Transfer with `save_brand_draft`, never overwriting what someone saved in Brand Center meanwhile:
+**With editing rights through the AI**, use [the shared route](mcp.md).
 
-1. Call `get_brand_draft`. For each local document, find what Brand Center holds at the same path: the saved draft change if there is one, otherwise the published text.
-2. Sort each document into one of three cases:
-   - **Same text** as locally: skip it.
-   - **Nothing there yet** in Brand Center beyond the skeleton (never published, no saved draft change), or the part's progress file records under `Basis` / `Based on` the Brand Center revision it started from and that revision is still the current `base_revision` with no saved draft change at that path: transfer the local text.
-   - **Anything else that differs** (a saved draft change, or published text the local file was not based on): someone worked on it in Brand Center. Do not transfer it. Show the person, section by section in plain words, what differs, and let them decide per section: keep Brand Center's text, take the local text, or combine both. Write the result locally first (as a new start of that part, see [parallel-work.md](parallel-work.md#whole-brand-steps)), then transfer it.
-3. Save one chapter per call: `documents` maps each path to its complete text from the local folder (in `BRAND.md`, set `brand:` in the frontmatter to the brand ID from `get_brand_draft`, never the local slug: Brand Center refuses to publish a mismatch), plus `expected_version` and `base_revision` from the draft read in step 1; if it shows no draft yet (`draft` is `null`), pass `expected_version` 0 and the published revision (`source.revision`) as `base_revision`. Never pass `null` (that deletes the document on publication) unless the person asked to drop that document, and never `restore` (that discards a draft change saved in Brand Center) unless the person asked to discard that change. On a version conflict someone saved in the meantime: start again at step 1 for that chapter, and ask the person if the other save changed one of these documents.
-4. Add one line to each transferred part's progress file: transferred on which date, into which draft version. Then report what Brand Center's completeness report says still prevents publication.
+1. Read `get_brand_records_state` with `brand` alone. Follow `method.text` or `fill_brand` where supplied. Map local sections into individual records and relations, including scope, purpose and the original examples. Reuse existing IDs. Never upload local Markdown as a replacement document.
+2. Skip published reads for a new brand or `live: null`. Otherwise follow [brand-context](../../brand-context/SKILL.md) with `brand_brief`. Use `get_brand_records_state` with `records` only for known existing IDs. Omit `records` for new entries. On `unit_unknown` verify the IDs and reread existing entries before replacing anything. Skip confirmed matches. Where there is a competing edit or unknown draft wording, let the person resolve it before replacing anything.
+3. Save agreed groups through `save_brand_records`. Record only confirmed transfers in progress notes with their date and draft version. Report blockers and outstanding decisions.
+4. The person reviews and publishes in the portal. Verify the affected task with `brand_brief`.
 
-Limits (see [mcp.md](mcp.md)): at most 12 changed documents per draft for a brand kept in Git once it is published (64 before the first publication); a larger transfer needs several drafts, published one after the other by the person.
-
-The progress files, the inbox and `handover.md` stay with the customer and Brixon; they are never pasted into brand documents.
+Keep the inbox, progress notes, source list, questions and handover outside the brand. Enter only the required evidence and answers the person provided.
 
 ## Continuing later
 
-Without MCP there is no server state. To continue, open the folder (or the person uploads the brand documents and the progress files again). Read the brand documents and every progress file, then continue with the next open part. Once the brand is in Brand Center and published, continue from `get_brand_draft` (mode A) or the published state, not from old local files.
+Resume from the working files and progress notes. Once connected, check current draft state and published guidance before continuing.

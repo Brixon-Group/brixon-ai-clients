@@ -9,9 +9,9 @@ Plugin marketplace for clients of Brixon. It brings your brand from
 
 | Skill | What it does |
 |---|---|
-| `brand-context` | Loads your brand (voice, facts, design tokens, assets, UI components) before brand-facing work |
-| `fill-brand` | Fills or maintains your brand documents with you, section by section, as drafts in Brand Center, using your own AI and the filling method Brand Center provides. It creates the brand through your AI where your licence allows it, otherwise you create it in Brand Center; you upload logos, fonts and images and publish in Brand Center |
-| `build-brandos` | Builds a complete BrandOS from your material: all documents of the Brand Center standard, gaps marked, an evidence list and targeted questions. With the MCP it saves drafts; without it, or when saving fails, it writes the files locally in Brand Center's own layout and later transfers them without overwriting changes made in Brand Center. Several colleagues can build in parallel in one shared folder: each takes one part (for example voice, audiences or offers), and a part someone is working on stays blocked for the others until it is done |
+| `brand-context` | Loads a brief for the actual task and checks the resulting text against the published brand |
+| `fill-brand` | Updates individual entries with you using the method supplied by Brand Center. You review the changes and publish in Brand Center |
+| `build-brandos` | Builds your brand from existing material and answers. It separates individual statements, examples and their conditions, keeps a source list and saves a draft where your licence allows it. Without write access you can prepare local files, divide the work among colleagues and transfer the content into entries later |
 | `off-brand-report` | Turns "that doesn't sound like us" into a precise issue for your brand in Brand Center, where the people responsible for the brand decide and change it (licence-dependent) |
 | `brixon-feedback` | Publishes finished pages and social-post batches as one review in Brixon Feedback, returns the review link, reads the comments and applies one round of feedback. Needs the Brixon Feedback connection (see below) |
 | `brixon-upload` | Sends a local file to a Brixon tool that prepared an upload address for it, such as Meta Creative, LinkedIn Ads or Image Generation: with the Brixon CLI, or with curl where Node.js is not available (curl only for Brixon's default storage host). Needs the connection to that tool (see below) |

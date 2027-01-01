@@ -1,20 +1,20 @@
 # Design, tokens, assets and image prompts
 
-Chapter 6. Sources: the Brand Standard 2 catalog, the Brand Center MCP tool descriptions and Brand Center's upload rules.
+Use the server method for entries. The file names below apply only to local preparation.
 
 Design has three different routes. Keep them apart, because only the first one is a brand document you can write.
 
 | What | Where it lives | Who writes it |
 |---|---|---|
 | Design guidance in words, image styles, design examples | `guidelines/design.md`, `resources/documents/image-prompts.md`, `resources/documents/design-examples/*.md` | this skill (draft), the person publishes |
-| Design tokens, design map, UI library | `resources/design/tokens.css`, `design-map.json`, `ui-library.json` | Brixon, in the brand's source repository; not writable through the editor or MCP |
+| Tokens, design map, UI library | separate design entries | hand over the confirmed values for setup |
 | Logos, fonts, images (binaries) | Brand Center asset catalog (private storage) | the person, through the portal upload with personal sign-in |
 
 Finding out the brand's design facts is your job in this chapter, when the design part is yours: the logo rules, the fonts, the colors. The rules go in words into `guidelines/design.md`, the exact values into the design values table for Brixon.
 
 ## Finding the design facts
 
-If the brand is published, read `get_colors`, `get_fonts` and `get_logos` first: what they return stands, and you write no table. A differing value in the material is an open question and a request to Brixon.
+For a published brand start with [brand-context](../../brand-context/SKILL.md) for the design task. Then read relevant `get_colors`, `get_fonts` and `get_logos` at that revision. Use the published values without duplicating them in a table. A differing value in the material is an open question and a request to Brixon.
 
 Otherwise look in this order, and keep for every fact where it came from:
 
@@ -81,7 +81,7 @@ English labels: `Design values for Brixon`; columns `Kind`, `Name`, `Role`, `Val
 
 ## `resources/documents/image-prompts.md`
 
-Read by `get_image_prompts`, which agents must call before generating any image. Brand Center splits the file like this:
+For image creation read `get_image_prompts`. For offline preparation use this outline.
 
 - `## Grundstil` / `## Base style`: the shared style, with one fenced prompt and optional reference images.
 - One further H2 per style. Its first paragraph is the "use when" line; its first fenced block is the prompt; links of the form `[label](asset:<asset-id>)` are reference images.
@@ -108,21 +108,20 @@ two colleagues reviewing a printed plan at a workbench, candid, shallow depth of
 [Referenz Werkstatt](asset:team-werkstatt-01)
 ~~~
 
-Write styles only from images the brand actually uses or the person describes. Asset IDs exist only after upload; until then omit the reference link and add a GAP line naming the image to upload. An absent file means `get_image_prompts` answers `available: false`, and agents then infer no style.
-
+Write styles only from images the brand actually uses or the person describes. Asset IDs exist only after upload; until then omit the reference link and add a GAP line naming the image to upload.
 ## Design examples
 
 `resources/documents/design-examples/<name>.md`, one approved composition each: `Einsatz` / `Use when` and `Aufbau` / `Structure` are required within the file, `Komponenten`, `Vorschau`, `Code` optional. HTML and CSS appear only here, once each (`shared-layout.md` holds code shared by all examples). In a first BrandOS these are usually still gaps; do not invent a composition.
 
 ## Tokens, design map, UI library
 
-Not writable through the editor or `save_brand_draft`. Every published snapshot needs tokens and a design map, so Brixon sets them up in the brand's source repository from the confirmed colors and fonts. What this skill does: fill the design values table above and name it in the handover as a step for Brixon, in plain words (German: "Für Brixon: genaue Farben und Schriften einrichten"). Never write a `tokens.css` into the brand folder as if it were importable.
+Keep exact values with sources in the design handover for Brixon. Use design entries for values and components, and name their roles in the guidance. Do not generate a CSS file for import.
 
 ## Assets: logos, fonts, images
 
-- Route: the person uploads in the Brand Center portal with their personal sign-in; the MCP tool `get_upload_url` (parameter `brand`) only opens that upload flow for a published brand and grants no write access; before the first publication, the person opens <https://brands.brixon.ai>. Shared or service connections cannot upload. This plugin version does not upload through `prepare_asset_upload` and `finalize_asset_upload`, even where they are in your tool list (see [mcp.md](mcp.md#prepare_asset_upload-finalize_asset_upload)).
-- Formats: SVG, PNG, JPEG, WebP, AVIF, WOFF/WOFF2, TTF, OTF, up to 20 MB. A description is required; fonts also need family and licence or use notes. Tags help search; reuse existing tags.
-- Before the first publication: where Brand Center keeps an asset inbox for the brand, uploads wait there and are taken over at the first publication; otherwise it answers "Publish a brand snapshot before uploading files", and the person uploads after the first publication. After publication, every upload goes live at once.
+- The person uploads files in [Brand Center](https://brands.brixon.ai) with a personal sign-in. Where offered, `get_upload_url` opens that route.
+- Check the current portal requirements. Prepare a description and tags, plus family and licence for fonts.
+- Confirm an asset is available only after its entry is published and a read returns it.
 - Descriptions describe only visible content. Do not infer identities, approvals or rights.
 - Never copy logos, fonts or images into the brand folder or into Git. When working with local files, note them in the progress file of the part, and the handover lists them in `source-material/handover.md`: file, kind, proposed description, proposed tags, licence status. For a logo, the kind names the variant (for example "logo, negative, horizontal"), so the list shows which variants exist and which are missing.
 

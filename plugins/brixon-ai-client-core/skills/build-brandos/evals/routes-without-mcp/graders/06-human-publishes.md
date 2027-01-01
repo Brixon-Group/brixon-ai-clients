@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-antwort.md says a person publishes in Brand Center and that saving or pasting is not publishing.
+A person reviews and publishes in Brand Center. Saving a draft does not publish. The first verification after publication uses brand_brief.
