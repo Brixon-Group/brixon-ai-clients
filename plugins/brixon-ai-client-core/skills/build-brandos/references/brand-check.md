@@ -8,12 +8,7 @@ Brand Center shows team members cards, each with one statement from the publishe
 
 ## Where questions come from
 
-| Brand type | Source of questions |
-|---|---|
-| Customer brand built by Brand Center's server generation (earlier customer brands) | Generated automatically when a published revision is read: every bullet marked `*(Interpretation · source)*` becomes one question, topic = nearest heading, at most 40 open at a time, each statement asked once. |
-| Brixon-managed brand | Imported with `import_brand_check_questions` by a personal editor or an explicitly granted service. |
-
-Brand documents written with this skill carry no interpretation markers (inferences stay in the source list), so for customer brands they do not produce generated questions. What the skill can do instead:
+Do not promise automatic questions. Keep proposed interpretations in the evidence list.
 
 - Before publication: turn inferred statements and open points into questions for the owner, collected with the open questions (the normal route).
 - For Brixon-managed brands after publication: build an import batch, if `import_brand_check_questions` is available and the person may import.
@@ -45,4 +40,4 @@ Brand documents written with this skill carry no interpretation markers (inferen
 }
 ```
 
-1 to 100 questions, at most 512 KiB. Read the current source with `get_brand_context`/`get_brand_document` first; the revision must be the current published one and the quote must match exactly. Repeating identical input returns the same questions; different content under an existing `external_id` is rejected. Check results later with `get_brand_check_status` (`brand`, optional `batch_id`, `question_id`, `cursor`, `limit`).
+1 to 100 questions, at most 512 KiB. Read the current source with `brand_brief` and the exact passage via `get_brand_document` first; the revision must be the current published one and the quote must match exactly. Repeating identical input returns the same questions; different content under an existing `external_id` is rejected. Check results later with `get_brand_check_status` (`brand`, optional `batch_id`, `question_id`, `cursor`, `limit`).

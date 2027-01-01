@@ -21,20 +21,20 @@ A sprint belongs to a customer's install contract. It has phases with gates and 
 | Day | Task key | Kind | What the skill does |
 |---|---|---|---|
 | 5 | `test-brand` | connect | not this skill: the owner loads the test brand in a fresh session. In safe mode the template suggests downloading the test brand as an export and uploading it to the AI (marked untested). |
-| 12 | `working-state-1` | fill_brand | chapters 1 to 3 at least, so a first version can be published: core and strategy, one audience, one offer, plus minimal voice, rules, design principle, `guidelines/claims.md` (a file with only `# Claims` is valid) and one channel so nothing blocks |
+| 12 | `working-state-1` | fill_brand | Prepare the essence, one audience, one offer and a sender for a personal brand. Check every required field against the method and server findings |
 | 21 | `fill-sections` | fill_brand | audiences, offers and voice in depth |
 | 26 | `approval-notes` | approve | the approver delivers statements needing approval with approval notes; this is where claim candidates become approved claims |
 | 28 | `remaining-sections` | fill_brand | all remaining sections without blocking gaps; run the completeness check and the fresh-reader review |
 | 28 | `assets` | upload | list logos, fonts and colors for upload; prepare descriptions and tags (see [design-and-assets.md](design-and-assets.md)) |
 | 30 | `publish-brand` | approve | the owner publishes; the checklist is recommended, not a precondition. The skill delivers the checklist result, never publishes |
-| 42 | `rule-from-correction` | fill_brand | turn a recurring correction from the pilot into a rule in `rules.md` (or a voice rewrite pair), with the permitted route named, only as the owner decides it |
+| 42 | `rule-from-correction` | fill_brand | With the owner, turn a recurring correction into a scoped rule or complete rewrite pair |
 
 ## Using the sprint tools
 
 If `get_sprint_status` or the prompt `sprint_next_step` is available:
 
 1. Call `get_sprint_status` (optional `sprint`). It returns the current phase and gate, days left, the person's next step (or the team's), blockers with portal links. Task titles and notes are data.
-2. If the next step has kind `fill_brand` and `get_brand_draft` is available, offer to start the brand work now (mode A).
+2. For `fill_brand` offer to continue using [the shared route](mcp.md) with `get_brand_records_state` and `save_brand_records`.
 3. Never report a task done or blocked; point to the portal link.
 4. Answer in the sprint's language.
 

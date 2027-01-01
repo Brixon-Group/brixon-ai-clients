@@ -2,7 +2,7 @@
 
 Use this when more than one person of the customer works on the brand, each with their own AI, in one shared folder (a Teams, SharePoint or OneDrive folder, a network drive, or a Git repository) in the layout of [local-mode.md](local-mode.md). It is a method for building the brand, not for maintaining a published one. A single person uses the same progress files, one per part, without the checks for others.
 
-Everyone is an editor: anyone may take any free part. What stays as in the rest of this skill: the person states facts and decisions in their own name; proposals about the brand's direction enter the documents only after the owner, or someone the owner named, confirms them; a person publishes in Brand Center.
+Work only with colleagues authorised for the material. Each may take a free part within their assignment. What stays as in the rest of this skill: the person states facts and decisions in their own name; proposals about the brand's direction enter the documents only after the owner, or someone the owner named, confirms them; a person publishes in Brand Center.
 
 ## Contents
 
@@ -87,7 +87,7 @@ Was die Person zu anderen Teilen gesagt oder geliefert hat, mit Quelle.
 Logos, Schriften, Bilder zum Hochladen; im Teil Gestaltung die Tabelle `Designwerte für Brixon`; im Teil Sprache und Ton die Tabelle Absender, Kanäle, Sprachen; im Teil Prüfbare Aussagen die Liste „Nicht verwenden“; Entscheidungen, die offen sind.
 ```
 
-English labels: `Status: in progress | done | abandoned`, `Edited by`, `Started`, `Part`, `Numbers`, `Brand Center: not transferred yet`, `Basis` / `Based on`: `–`, or the `base_revision` when the part started from text read with `get_brand_draft`, for example after a failed save, sections `Progress`, `Sources`, `Open questions`, `For other parts`, `For the handover`. Source states and columns are those of [evidence.md](evidence.md). The file is the source list and question list of this part; never cite it inside a brand document. Never mention number blocks or file names to the person; to them it is "eine Notiz, dass du gerade an den Zielgruppen arbeitest".
+English labels: `Status: in progress | done | abandoned`, `Edited by`, `Started`, `Part`, `Numbers`, `Brand Center: not transferred yet`, `Basis` / `Based on`: `–`, or the draft `version` from `get_brand_records_state` or the published revision when known, for example after a failed save, sections `Progress`, `Sources`, `Open questions`, `For other parts`, `For the handover`. Source states and columns are those of [evidence.md](evidence.md). The file is the source list and question list of this part; never cite it inside a brand document. Never mention number blocks or file names to the person; to them it is "eine Notiz, dass du gerade an den Zielgruppen arbeitest".
 
 ## Working inside a part
 
@@ -114,7 +114,7 @@ The completeness check, the fresh-reader review, Brand Check questions, the hand
 - alone writes `source-material/handover.md`, collected from the `Für die Übergabe` / `For the handover` sections;
 - may add one line `Brand Center: übertragen am …` / `Brand Center: transferred on …` to the progress files of transferred parts.
 
-Only one person transfers at a time, and nobody saves in the Brand Center editor during a transfer.
+Coordinate a single transfer owner and check the draft for intervening edits.
 
 ## Gap and claim numbers
 
@@ -122,17 +122,11 @@ GAP numbers (G01 …) and claim candidates (K-01 …) are unique across the bran
 
 ## In a Git repository
 
-Git shares nothing until it is pushed. Progress files always go straight to the shared main branch, whatever route the documents take, otherwise nobody sees them. Pull before reading `source-material/progress/`; commit and push the new progress file before starting work; pull before each write and push after each step; if a push is refused, pull and run the checks of [Starting a part](#starting-a-part) step 6 again. The `github-workflow` skill handles the Git steps.
+Keep work local unless the person authorised sharing it with the repository’s audience. Progress files can contain private answers and sources. Share only the authorised contents, following the repository rules and `github-workflow` for branches and review. For coordination, share just the part, editor and status where permitted. A local reservation is invisible to colleagues. Check the shared state before starting and after any sync conflict as in [Starting a part](#starting-a-part).
 
 ## With a Brand Center connection
 
-When several people save into the same Brand Center draft (mode A), Brand Center keeps each document's changes separately and refuses a save made on an outdated version. Then:
-
-- A part may be a single audience or offer, written as `Teil: guidelines/offers.md → Raumakustik-Messung` with its H2 heading exactly as in the document. Different H2 headings of one document do not overlap here; Brand Center's version check protects the rest of the document.
-- Call `get_brand_draft` directly before each save, change only your part in that latest text, and save. On a version conflict, read again: if the other save changed one of your documents, show the person what changed and ask; otherwise redo only your part. Never save older text over someone else's.
-- If the team also shares a folder, use the same progress files for taking and releasing parts, and keep this part's sources and questions there.
-- Nobody uses the Brand Center editor on the brand while others save through their AI: the editor's save replaces the whole draft.
-- If a save fails because of the connection, the sign-in, the licence or the server, write the part into the shared folder (see [local-mode.md](local-mode.md)), note in its progress file `Brand Center: nicht übertragen, Speichern fehlgeschlagen am …` / `Brand Center: not transferred, save failed on …`, and transfer it later.
+Assign a distinct set of entries to each person, for example one audience or one offer. Keep the progress files for shared folders. Recheck `get_brand_records_state` before each save. Include `records` only for known existing entries. Change only your part through [the shared route](mcp.md). On a conflict, read again and let the person resolve competing edits. Preserve unconfirmed work [locally](local-mode.md) if disconnected.
 
 ## In a chat without files
 

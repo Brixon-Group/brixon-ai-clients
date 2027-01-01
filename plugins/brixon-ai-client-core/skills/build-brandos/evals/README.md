@@ -51,4 +51,4 @@ Typical baseline failures: own file names instead of the catalog paths, no `GAP:
 
 The runs used the skill before the review fixes of the same day (wording of licence conditions, Brand Check recheck rule, draft limits, mode B label); no rule the graders check changed.
 
-Limits: one run each, so variance is unknown. Mode A (MCP with `save_brand_draft`) is not covered, because the eval environment has no Brand Center connection.
+These historical results predate the change to records and the revised offline transfer criteria. They do not cover the connected route with `save_brand_records`.

@@ -50,9 +50,7 @@ person's description and say the source was not located.
 
 ## 3. Find the brand and the current rule
 
-Select the brand as in the `brand-context` skill. Then read the current guidance: `get_brand_context`
-with the task and channel the complaint concerns, and `get_brand_document` for the relevant
-document or section. Note the document `path`, the section ID and the `revision`.
+Select the brand through [brand-context](../brand-context/SKILL.md). Start with `brand_brief` for the affected task, channel and language. Follow the same access and fallback rules. Keep the published revision and the relevant record ID. Use targeted search and reads for an allowed passage. Never reconstruct blocked content. If the rule cannot be checked, say so and distinguish that from an actual gap.
 
 Classify what you find, because it decides what the change must say:
 
@@ -87,10 +85,7 @@ Show the person this draft, in their language:
 - **Text:** what should be true afterwards, in plain words, stated as the person said it, only
   their rule, nothing added; then the offending content and the complaint, quoted, and the type
   from step 3. Someone outside this conversation must be able to act on it.
-- **Document (optional):** `path` (the file path, without any `#…` suffix), a section ID where
-  one exists (lowercase letters, digits and hyphens, from `manifest.documents[].sections` or the
-  ID of an audience or offer; none for a claim in `guidelines/claims.md`) and the exact passage
-  of the brand document it concerns
+- **Source (optional)**. Use the verified record address, or a published document path, section ID where known and its exact passage.
 
 Tell the person that the issue is recorded in Brand Center and visible to the people who work
 on the brand, so the quoted example should be short and free of confidential content. Ask for
@@ -99,7 +94,7 @@ confirmation and do not send without a clear yes.
 ## 5. Send and report back
 
 Call `report_brand_issue` with `brand`, `kind`, `title` (at most 200 characters) and `body` (the
-confirmed text, at most 10,000 characters); add `path` and `quote` (the exact current text from the
+confirmed text, at most 10,000 characters); where supported pass `address` in the tool’s schema for a verified record, or add `path` and `quote` (the exact current text from the
 brand document) when the issue concerns a document passage, and `section` only with a section
 ID as in step 4. Pass a new random
 `external_id` and reuse it only to retry this same report, so a retry returns the same issue.

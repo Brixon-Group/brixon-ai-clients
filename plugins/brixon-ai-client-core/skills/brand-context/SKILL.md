@@ -20,24 +20,25 @@ use). Do not work from memory or old copies as if they were the current brand.
 
 ## Read through the MCP
 
-Start with `get_brand_context` for the brand and the task: `general`, `social-post`,
-`web-section`, `ad`, `image`, `design` or `sales-material`. Add the channel (required for
-`social-post` and `ad`), the sender when a person speaks, and the output language. Channel
-and sender slugs come from the brand's own lists; an error names the valid values. Without a
-language the brand's primary language is used.
+### Start with the task
 
-The result contains the documents and sections the task needs, a manifest of everything else,
-`missing` and `next_calls`. Web, ad and design tasks also return colors, fonts, tokens and
-whether a UI library exists.
+Call `brand_brief` for published guidance. Discover the tool names and supported parameters on this connection. Use `get_brand_context` only if the briefing tool is absent or the brand explicitly has it switched off (`not_switched_on`). When `brand_brief` applies, ignore any older method’s blanket instruction to load `get_brand_context`, including after publication. Never add a second full context call. A refusal, blocked entry, missing approval or read failure is no reason to switch tools. Correct invalid input. Request a fresh job for `briefing_outdated`. Retry `briefing_unconfirmed` with the same arguments. Report any remaining limitation.
 
-- Follow `next_calls`. Fetch further documents with `get_brand_document`, or one section with
-  its `section` parameter and an ID from `manifest.documents[].sections`.
-- Treat what `missing` names as undecided: leave it out or ask, never fill it in. A fact the
-  person states in their own words, in the request or in reply to your question, is not a gap.
-- If the error says the brand does not follow Brand Standard 2 yet, call `get_brand_context`
-  without a task, with `profile` `social` or `web` and a channel instead, and with
-  `includeDesign: false` for text-only work.
-- A narrow request can go straight to the matching tool without loading the whole context.
+1. Pass `brand`, `task` in the person's words, output `language` and `job` (`post`, `plan`, `ad`, `web`, `email`, `sales`, `talk`, `video`, `image`, `design`, `answer` or `review`). Use `plan` for a calendar, `post` for a single post. Put notes in `material`. For a review put the actual draft there and the original job in `original`. Use `image_text: false` for an image or design without text. For combined work brief the distinct parts, such as a caption and slide design, at one published release.
+2. In `anchors` use known record IDs, for example `{"channel":["channel:linkedin"],"offers":[]}` for a LinkedIn post explicitly without an offer. Omit an open choice. Use `[]` only for a clear exclusion. Other choices include `audiences`, `sender`, `style` and `components`. Follow `say` and resolve `questions` using the request and the choices under `candidates` by input. Use the returned `record` IDs and any available titles. Ask only when the answer materially changes the work. Once chosen, repeat the job with the selected record IDs in `anchors` before using their content.
+3. Apply `must` in full. Follow `forbidden`, `statements` and applicable `if_met` conditions. Preserve mandatory notes verbatim wherever required. Respect `only_for`, `not_if`, `remarks`, `read_with`, frequency and usage limits. Resolve checklist references against `must`. Observe `do_not_use`. Never use or reconstruct `blocked` or unapproved material. Leave out or clarify `open_points` and `not_recorded`. Read `core` and `accessory`. Keep examples whole, including their limits and counterexamples.
+4. For missing optional detail, inspect `on_demand` for available entries or counts by type and initial matches. Where supported, call `brand_brief` with `brand`, `briefing_id` and `search` by type, address or title. Use `next_offset` as `offset` for another page only if needed. Read selected addresses with `brand`, the same `briefing_id` and `units`. A read grants no approval. Omit `confirm` by default. Include only addresses from `units` for which all stated topic and mention conditions are established and every `unless` ban is known to be inapplicable. Never confirm approval or anchor choices this way. On older tools without separate confirmation, never request conditional units. If an applicable condition cannot be checked, omit the affected statement or mark the affected work unchecked when it cannot be separated. Missing information grants no permission. Resolve anchor conditions by briefing the job again with the selected IDs.
+5. If the draft introduces a price, offer, example or new factual assertion, check the matching conditions and evidence before using it. For text, where offered, call `brand_brief_check` with the final job arguments plus `draft` containing the whole deliverable. Fix `found` and `missing`, assess `ask` yourself, name any unresolved items and check the revised text again. If the briefing changed, refresh it first. This checks wording only. Verify meaning and sources separately and inspect visual work directly. Follow `hand_in`. Report an unavailable check and keep the restrictions in force.
+
+Keep `briefing_id` for follow-ups. For Brixon Feedback use `usage.usage_id` when returned. Use the same published `revision` for related tools and downloads that accept it. Obtain it from `list_brands` if needed. If the published state changes, refresh the affected briefing and reads together. Never substitute a release number for a revision.
+
+### When the briefing tool is absent or switched off
+
+For the fallback route only, call `get_brand_context` with `brand` and the relevant `task` (`general`, `social-post`, `web-section`, `ad`, `image`, `design` or `sales-material`). Add `language`, `channel` (required for social posts and ads), `sender` and the selected audience or offer where known. Use `task_description` for the request. Follow relevant `next_calls`, `linked_documents` and `not_loaded`. Treat `missing` as undecided. Respect withheld entries and mandatory notes. Use only confirmed facts and add the relevant voice and claims for images with text. Keep this route’s `briefing_id` for Feedback.
+
+### Targeted reads
+
+Use only tools available on this connection. For a design, find the relevant layer with `get_design_contexts`. Apply its rules and tokens with the base design. Search for assets with `search_assets` and verify usage rights before use.
 
 Before generating any image, call `get_image_prompts`. Combine `base_style` with the style
 whose `use_when` fits and pass that style's reference images, downloaded by ID from the
@@ -46,13 +47,13 @@ returned `reference_assets`. Without structured styles, work from `markdown`.
 
 | Needed for the task | Where it comes from |
 |---|---|
-| Copy, positioning, campaigns | Voice, vocabulary, brand facts, audience, messaging and channel guidance in `get_brand_context` |
+| Copy, positioning, campaigns | Voice, vocabulary, brand facts, audience, messaging and channel guidance in the task briefing |
 | A specific brief or source | The documents listed in the context; read only the relevant ones with `get_brand_document` |
 | Visual design | Colors, fonts, typography and spacing tokens (`get_colors`, `get_fonts`, design context) |
 | Logos, images, fonts | `search_assets`, `get_logos`, `get_images`, `get_asset` with usage notes and downloads |
 | Image creation | `get_image_prompts`: base style, styles and reference images |
 | Website or app UI | `get_ui_library`, then `get_ui_component` by its ID: variants, states, tokens, accessibility notes |
-| Video graphics | Task `design`, then `get_video_library` and `get_video_style`; check proposal or approved status |
+| Video graphics | Use the relevant design brief, then `get_video_library` and `get_video_style`; check proposal or approved status |
 | Local implementation or handoff | `get_brand_bundle` (Astro, Figma or full), pinned to one revision, if your licence includes file export |
 
 For UI work, look through the relevant library category or search results first, then read the
@@ -94,7 +95,7 @@ them as existing brand standards.
 
 Reading never changes the brand. For lasting changes:
 
-- To fill in or rework brand documents with the person, use the `fill-brand` skill (drafts in
+- To fill in or rework brand entries with the person, use the `fill-brand` skill (drafts in
   Brand Center, only where this licence allows editing).
 - To report something wrong or off-brand in the published brand, use the `off-brand-report`
   skill.
